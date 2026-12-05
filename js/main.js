@@ -199,7 +199,7 @@ HL.Main = (function () {
     loop();
 
     document.getElementById('btnResume').onclick = () => { if (game) game.togglePause(); };
-    document.getElementById('btnQuit').onclick = () => { if (confirm('Quit this game? It counts as a loss.')) quitGame(); };
+    HL.UI.confirmBtn(document.getElementById('btnQuit'), 'CLICK AGAIN TO QUIT', () => quitGame());
     document.getElementById('btnPauseSettings').onclick = () => openSettingsInGame();
 
     const loading = document.getElementById('loading');

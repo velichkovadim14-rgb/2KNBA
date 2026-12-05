@@ -329,12 +329,25 @@ HL.UI = (function () {
     });
   }
 
+  // Two-step confirmation (native confirm() is blocked in some embeds)
+  function confirmBtn(btn, prompt, action) {
+    const label = btn.innerHTML; let armed = false, timer = null;
+    btn.onclick = () => {
+      if (!armed) {
+        armed = true; btn.innerHTML = `<span class="nb-t">${prompt}</span>`;
+        timer = setTimeout(() => { armed = false; btn.innerHTML = label; }, 3000);
+        return;
+      }
+      clearTimeout(timer); armed = false; btn.innerHTML = label; action();
+    };
+  }
+
   function init() {
     $$('[data-go]').forEach((b) => b.addEventListener('click', () => { HL.Audio.click(); show(b.dataset.go); }));
     $$('.nav-btn').forEach((b) => b.addEventListener('mouseenter', () => HL.Audio.hover()));
     $$('.tab').forEach((t) => t.onclick = () => { shopTab = t.dataset.tab; HL.Audio.click(); renderShop(); });
     $('#btnStart').onclick = () => { HL.Audio.click(); HL.Main.startGame(selOpp, selCourt); };
-    $('#btnReset').onclick = () => { if (confirm('Reset ALL progress, coins and purchases?')) { HL.Save.reset(); HL.Main.refreshMenuStar(); HL.Main.applySettings(); renderSettings(); refreshTop(); } };
+    confirmBtn($('#btnReset'), 'CLICK AGAIN TO RESET EVERYTHING', () => { HL.Save.reset(); HL.Main.refreshMenuStar(); HL.Main.applySettings(); renderSettings(); refreshTop(); });
     $('#btnResCont').onclick = () => { HL.Audio.click(); show('main'); };
   }
 
@@ -365,5 +378,5 @@ HL.UI = (function () {
     if (rw.coins > 0) setTimeout(() => HL.Audio.coin(), 600);
   }
 
-  return { init, show, refreshTop, showResults, current: () => current, rewardFor };
+  return { init, show, refreshTop, showResults, current: () => current, rewardFor, confirmBtn };
 })();
