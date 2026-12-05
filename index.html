@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HOOP LEGENDS</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<canvas id="gl"></canvas>
+
+<!-- ============ TOP BAR (menus) ============ -->
+<div id="topbar" class="hidden">
+  <div class="brand">HOOP<span>LEGENDS</span></div>
+  <div class="tb-right">
+    <div class="tb-chip"><span class="lbl">TEAM LV</span><b id="tbLevel">1</b><div class="xpbar"><i id="tbXp"></i></div></div>
+    <div class="tb-chip"><span class="lbl">RECORD</span><b id="tbRecord">0-0</b></div>
+    <div class="tb-chip coins"><span class="coin"></span><b id="tbCoins">0</b></div>
+  </div>
+</div>
+
+<!-- ============ MAIN MENU ============ -->
+<section id="scr-main" class="screen hidden">
+  <div class="main-left">
+    <div class="logo">
+      <div class="logo-top">HOOP</div>
+      <div class="logo-bot">LEGENDS</div>
+      <div class="logo-sub">BASKETBALL&nbsp;·&nbsp;2026 EDITION</div>
+    </div>
+    <nav class="main-nav">
+      <button class="nav-btn primary" data-go="setup"><span class="nb-t">PLAY NOW</span><span class="nb-s">Climb the ladder · earn coins</span></button>
+      <button class="nav-btn" data-go="myteam"><span class="nb-t">MY TEAM</span><span class="nb-s">Train your squad · level up</span></button>
+      <button class="nav-btn" data-go="players"><span class="nb-t">PLAYERS</span><span class="nb-s">Choose who you play as</span></button>
+      <button class="nav-btn" data-go="shop"><span class="nb-t">SHOP</span><span class="nb-s">Balls · players · courts</span></button>
+      <button class="nav-btn" data-go="settings"><span class="nb-t">SETTINGS</span><span class="nb-s">Difficulty · graphics · audio</span></button>
+    </nav>
+  </div>
+  <div class="main-right">
+    <div class="card feature">
+      <div class="feat-lbl">YOUR STAR</div>
+      <div id="mmStar" class="feat-name">—</div>
+      <div id="mmStarInfo" class="feat-info"></div>
+      <div class="feat-lbl" style="margin-top:14px">NEXT OPPONENT</div>
+      <div id="mmNext" class="feat-name small">—</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ GAME SETUP ============ -->
+<section id="scr-setup" class="screen hidden">
+  <div class="scr-head"><button class="back" data-go="main">‹ BACK</button><h1>PLAY NOW</h1></div>
+  <div class="setup-grid">
+    <div class="panel">
+      <h2>OPPONENT LADDER</h2>
+      <div id="oppList" class="opp-list"></div>
+    </div>
+    <div class="panel">
+      <h2>COURT</h2>
+      <div id="courtList" class="court-list"></div>
+      <h2 style="margin-top:18px">MATCHUP</h2>
+      <div id="matchup" class="matchup"></div>
+      <button id="btnStart" class="big-btn">TIP OFF ▶</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ MY TEAM ============ -->
+<section id="scr-myteam" class="screen hidden">
+  <div class="scr-head"><button class="back" data-go="main">‹ BACK</button><h1>MY TEAM</h1></div>
+  <div class="panel wide">
+    <div class="team-head">
+      <div>
+        <div class="feat-lbl">TEAM NAME</div>
+        <div class="team-name-edit"><input id="teamCity" maxlength="14"><input id="teamName" maxlength="12"></div>
+      </div>
+      <div class="team-stats">
+        <div><span class="lbl">LEVEL</span><b id="mtLevel">1</b></div>
+        <div><span class="lbl">TEAM OVR</span><b id="mtOvr">60</b></div>
+        <div><span class="lbl">RECORD</span><b id="mtRecord">0-0</b></div>
+      </div>
+    </div>
+    <div class="xp-row"><span id="mtXpText">0 / 300 XP</span><div class="xpbar big"><i id="mtXp"></i></div></div>
+    <p class="hint">Your team gets better every time you level up (win games to earn XP). Spend coins to train players even faster.</p>
+    <div id="rosterList" class="roster"></div>
+  </div>
+</section>
+
+<!-- ============ PLAYERS ============ -->
+<section id="scr-players" class="screen hidden">
+  <div class="scr-head"><button class="back" data-go="main">‹ BACK</button><h1>CHOOSE YOUR PLAYER</h1></div>
+  <div id="playerCards" class="player-cards"></div>
+</section>
+
+<!-- ============ SHOP ============ -->
+<section id="scr-shop" class="screen hidden">
+  <div class="scr-head"><button class="back" data-go="main">‹ BACK</button><h1>SHOP</h1>
+    <div class="tabs"><button class="tab active" data-tab="balls">BALLS</button><button class="tab" data-tab="players">PLAYERS</button><button class="tab" data-tab="courts">COURTS</button></div>
+  </div>
+  <div id="shopGrid" class="shop-grid"></div>
+</section>
+
+<!-- ============ SETTINGS ============ -->
+<section id="scr-settings" class="screen hidden">
+  <div class="scr-head"><button class="back" data-go="back">‹ BACK</button><h1>SETTINGS</h1></div>
+  <div class="panel wide settings">
+    <div class="set-group"><h2>GAMEPLAY</h2>
+      <div class="set-row"><label>Difficulty</label><div class="seg" data-set="difficulty" data-opts="rookie:Rookie,pro:Pro,allstar:All-Star,hof:Hall of Fame"></div></div>
+      <div class="set-row"><label>Quarter length</label><div class="seg" data-set="quarter" data-num="1" data-opts="1:1 min,2:2 min,3:3 min,5:5 min"></div></div>
+      <div class="set-row"><label>Team size</label><div class="seg" data-set="teamSize" data-num="1" data-opts="3:3 v 3,5:5 v 5"></div></div>
+      <div class="set-row"><label>Control mode</label><div class="seg" data-set="control" data-opts="player:My Player,handler:Ball Handler"></div></div>
+      <div class="set-row"><label>Shot meter</label><div class="seg" data-set="meter" data-bool="1" data-opts="true:On,false:Off"></div></div>
+    </div>
+    <div class="set-group"><h2>CAMERA &amp; GRAPHICS</h2>
+      <div class="set-row"><label>Camera</label><div class="seg" data-set="camera" data-opts="broadcast:Broadcast,close:Close,wide:Wide,baseline:Baseline"></div></div>
+      <div class="set-row"><label>Render quality</label><div class="seg" data-set="quality" data-opts="low:Low,medium:Medium,high:High"></div></div>
+      <div class="set-row"><label>Shadows</label><div class="seg" data-set="shadows" data-bool="1" data-opts="true:On,false:Off"></div></div>
+      <div class="set-row"><label>Controls hint</label><div class="seg" data-set="hints" data-bool="1" data-opts="true:Show,false:Hide"></div></div>
+    </div>
+    <div class="set-group"><h2>AUDIO</h2>
+      <div class="set-row"><label>Master volume</label><input type="range" min="0" max="1" step="0.05" data-range="volume"></div>
+      <div class="set-row"><label>Crowd volume</label><input type="range" min="0" max="1" step="0.05" data-range="crowd"></div>
+    </div>
+    <div class="set-group"><h2>CONTROLS</h2>
+      <table class="controls">
+        <tr><td><kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> / Arrows</td><td>Move</td></tr>
+        <tr><td><kbd>Shift</kbd></td><td>Sprint (sprint at the rim to dunk)</td></tr>
+        <tr><td><kbd>Space</kbd> hold &amp; release</td><td>Shoot — release in the green! · Near rim: dunk / layup · Defense: jump / block</td></tr>
+        <tr><td><kbd>E</kbd></td><td>Pass (aim with direction) · Off-ball: call for ball · Defense: steal</td></tr>
+        <tr><td><kbd>F</kbd></td><td>Crossover / juke move</td></tr>
+        <tr><td><kbd>Q</kbd></td><td>Switch defender (Ball Handler mode)</td></tr>
+        <tr><td><kbd>Esc</kbd> / <kbd>P</kbd></td><td>Pause</td></tr>
+      </table>
+    </div>
+    <div class="set-group"><h2>DATA</h2>
+      <button id="btnReset" class="danger-btn">RESET ALL PROGRESS</button>
+    </div>
+  </div>
+</section>
+
+<!-- ============ RESULTS ============ -->
+<section id="scr-results" class="screen hidden">
+  <div class="results">
+    <div id="resTitle" class="res-title">VICTORY</div>
+    <div class="res-score"><div><span id="resHomeName"></span><b id="resHome">0</b></div><div class="dash">—</div><div><b id="resAway">0</b><span id="resAwayName"></span></div></div>
+    <div class="res-grid">
+      <div class="panel">
+        <h2>YOUR STAT LINE</h2>
+        <div id="resStats" class="res-stats"></div>
+        <h2 style="margin-top:14px">BOX SCORE</h2>
+        <div id="resBox"></div>
+      </div>
+      <div class="panel">
+        <h2>REWARDS</h2>
+        <div id="resRewards" class="rewards"></div>
+        <div class="xp-row"><span id="resXpText"></span><div class="xpbar big"><i id="resXp"></i></div></div>
+        <div id="resLevelUp" class="levelup hidden">LEVEL UP! Your team got better.</div>
+        <div id="resUnlock" class="unlock hidden"></div>
+        <button id="btnResCont" class="big-btn">CONTINUE</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ IN-GAME HUD ============ -->
+<div id="hud" class="hidden">
+  <div class="scorebug">
+    <div class="sb-team home"><span class="sb-abbr" id="sbHomeAbbr">HOM</span><span class="sb-score" id="sbHome">0</span></div>
+    <div class="sb-mid"><span id="sbQuarter">1ST</span><span id="sbClock">2:00</span></div>
+    <div class="sb-team away"><span class="sb-score" id="sbAway">0</span><span class="sb-abbr" id="sbAwayAbbr">AWY</span></div>
+    <div class="sb-shot" id="sbShot">24</div>
+  </div>
+  <div id="possession" class="possession"></div>
+  <div id="meter" class="meter hidden"><div class="meter-green" id="meterGreen"></div><div class="meter-fill" id="meterFill"></div></div>
+  <div id="meterText" class="meter-text"></div>
+  <div id="announce" class="announce"><div class="ann-main"></div><div class="ann-sub"></div></div>
+  <div id="banner" class="banner"><div class="bn-main"></div><div class="bn-sub"></div></div>
+  <div id="toast" class="toast"></div>
+  <div id="fireBadge" class="fire hidden">🔥 ON FIRE</div>
+  <div id="hint" class="hint-box">
+    <div><kbd>WASD</kbd> Move <kbd>Shift</kbd> Sprint</div>
+    <div><kbd>Space</kbd> Shoot / Dunk / Block</div>
+    <div><kbd>E</kbd> Pass / Call / Steal <kbd>F</kbd> Juke</div>
+    <div><kbd>Esc</kbd> Pause</div>
+  </div>
+  <div id="pauseMenu" class="pause hidden">
+    <div class="pause-box">
+      <h1>PAUSED</h1>
+      <button class="nav-btn" id="btnResume"><span class="nb-t">RESUME</span></button>
+      <button class="nav-btn" id="btnPauseSettings"><span class="nb-t">SETTINGS</span></button>
+      <button class="nav-btn" id="btnQuit"><span class="nb-t">QUIT TO MENU</span><span class="nb-s">Counts as a loss</span></button>
+    </div>
+  </div>
+</div>
+
+<div id="loading" class="loading"><div class="ld-logo">HOOP<span>LEGENDS</span></div><div class="ld-bar"><i></i></div><div class="ld-txt">Loading…</div></div>
+<div id="clickStart" class="click-start hidden"><div>PRESS ANY KEY OR CLICK TO START</div></div>
+
+<script src="js/lib/three.min.js"></script>
+<script src="js/data.js"></script>
+<script src="js/save.js"></script>
+<script src="js/audio.js"></script>
+<script src="js/world.js"></script>
+<script src="js/models.js"></script>
+<script src="js/game.js"></script>
+<script src="js/ui.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>
